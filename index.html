@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AWS Cloud Practitioner Essentials Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header" role="banner">
+    <h1>AWS Certified Cloud Practitioner Study Game</h1>
+    <div class="meta" aria-live="polite">
+      <span id="modeText">Mode: Practice</span>
+      <span id="progressText">Progress: 0/0</span>
+      <span id="scoreText">Score: 0</span>
+      <span id="timerText" class="timer">⏱</span>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <!-- Start Screen -->
+    <section id="startScreen" class="card" aria-labelledby="startTitle">
+      <h2 id="startTitle">Welcome</h2>
+      <p class="lead">This web based study game helps you prepare for the AWS Certified Cloud Practitioner exam. Choose a mode, optionally filter domains, and start practicing.</p>
+
+      <div class="grid">
+        <div class="card sub">
+          <h3>Game Modes</h3>
+          <label class="row">
+            <input type="radio" name="mode" id="modePractice" value="practice" checked />
+            <span>Practice Mode: immediate feedback per question, per question timer.</span>
+          </label>
+          <label class="row">
+            <input type="radio" name="mode" id="modeExam" value="exam" />
+            <span>Exam Mode: random selection, global timer, explanations only at the end.</span>
+          </label>
+          <div id="examOptions" class="options hidden">
+            <label class="row">
+              <span>Number of questions</span>
+              <input type="number" id="examCount" min="10" max="65" value="30" />
+            </label>
+            <label class="row">
+              <span>Exam timer (minutes)</span>
+              <input type="number" id="examMinutes" min="15" max="120" value="60" />
+            </label>
+          </div>
+          <label class="row">
+            <input type="checkbox" id="resumeToggle" />
+            <span>Resume previous session (if available)</span>
+          </label>
+        </div>
+
+        <div class="card sub">
+          <h3>Domain Filters</h3>
+          <p>Select domains to practice (default: All).</p>
+          <div class="filters" id="domainFilters">
+            <label><input type="checkbox" value="Cloud Concepts" checked /> Cloud Concepts</label>
+            <label><input type="checkbox" value="Security & Compliance" checked /> Security & Compliance</label>
+            <label><input type="checkbox" value="Technology" checked /> Technology</label>
+            <label><input type="checkbox" value="Pricing & Billing" checked /> Pricing & Billing</label>
+          </div>
+        </div>
+      </div>
+
+      <details class="instructions">
+        <summary><strong>How to Play</strong></summary>
+        <ul>
+          <li>Click <em>Start Quiz</em> to begin.</li>
+          <li>Select one answer. In Practice mode you’ll see feedback immediately; in Exam mode you’ll see explanations at the end.</li>
+          <li>Use <em>Next</em>/<em>Previous</em> to navigate. <em>Finish</em> ends the session.</li>
+          <li>Your progress is saved in your browser (localStorage). Use <em>Clear Saved Progress</em> to reset.</li>
+        </ul>
+      </details>
+
+      <div class="controls">
+        <button id="startBtn" class="btn primary">Start Quiz</button>
+        <button id="loadSampleBtn" class="btn">Load Sample 30 Qs</button>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quizScreen" class="card hidden" aria-labelledby="quizTitle">
+      <div class="questionHeader">
+        <h2 id="domainTitle">Domain</h2>
+        <div class="right">
+          <span id="questionCounter" class="badge">1</span>
+        </div>
+      </div>
+
+      <p id="questionText" class="question"></p>
+
+      <ul id="answersList" class="answers" role="listbox" aria-label="Answer choices"></ul>
+
+      <details id="explanationBox" class="explanation">
+        <summary>Explanation</summary>
+        <p id="explanationText"></p>
+      </details>
+
+      <div class="controls">
+        <button id="prevBtn" class="btn" aria-label="Previous question">Previous</button>
+        <button id="nextBtn" class="btn" aria-label="Next question">Next</button>
+        <button id="finishBtn" class="btn danger" aria-label="Finish quiz">Finish</button>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="resultScreen" class="card hidden" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">Results</h2>
+      <p id="finalScore"></p>
+      <p id="accuracy"></p>
+      <p id="timeTaken"></p>
+
+      <div class="controls">
+        <button id="retryBtn" class="btn">Retry</button>
+        <button id="clearProgressBtn" class="btn danger">Clear Saved Progress</button>
+        <button id="exportCsvBtn" class="btn">Export Results (CSV)</button>
+      </div>
+
+      <details class="review">
+        <summary>Review Answers</summary>
+        <div id="reviewContainer"></div>
+      </details>
+
+      <hr />
+      <h3>Share</h3>
+      <p>Copy this page URL and share with others. No login required.</p>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <small>For study use. Questions are original and exam‑style, not copied from AWS.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

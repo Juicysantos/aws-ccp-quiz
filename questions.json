@@ -1,0 +1,418 @@
+[
+  {
+    "id": 1,
+    "domain": "Cloud Concepts",
+    "question": "Which statement correctly describes the AWS shared responsibility model?",
+    "answers": [
+      "AWS secures the infrastructure; customers secure workloads and configurations.",
+      "Customers secure the infrastructure; AWS secures applications.",
+      "AWS handles all security for managed services only.",
+      "Customers are only responsible for encrypting data at rest."
+    ],
+    "correctIndex": 0,
+    "explanation": "AWS is responsible for security 'of' the cloud (facilities, hardware, software). Customers are responsible for security 'in' the cloud (data, identity, configurations)."
+  },
+  {
+    "id": 2,
+    "domain": "Pricing & Billing",
+    "question": "Which service lets you set cost or usage thresholds and receive alerts when you exceed them?",
+    "answers": [
+      "AWS Cost Explorer",
+      "AWS Budgets",
+      "AWS Trusted Advisor",
+      "AWS Organizations"
+    ],
+    "correctIndex": 1,
+    "explanation": "AWS Budgets sends alerts based on custom budget targets. Cost Explorer is for analysis and visualization of costs."
+  },
+  {
+    "id": 3,
+    "domain": "Security & Compliance",
+    "question": "What is the primary purpose of AWS IAM?",
+    "answers": [
+      "Encrypt data across AWS services",
+      "Manage users, roles, and permissions",
+      "Monitor resource metrics",
+      "Scan for vulnerabilities"
+    ],
+    "correctIndex": 1,
+    "explanation": "Identity and Access Management (IAM) controls who can access which resources and under what conditions."
+  },
+  {
+    "id": 4,
+    "domain": "Technology",
+    "question": "Which compute option is serverless and automatically scales with demand?",
+    "answers": [
+      "Amazon EC2",
+      "AWS Lambda",
+      "Amazon ECS on EC2",
+      "AWS Elastic Beanstalk"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lambda runs code without provisioning servers and scales with incoming events."
+  },
+  {
+    "id": 5,
+    "domain": "Cloud Concepts",
+    "question": "Which benefit of cloud computing is demonstrated by adding resources during peak traffic and removing them afterward?",
+    "answers": [
+      "Reliability",
+      "Global reach",
+      "Elasticity",
+      "Governance"
+    ],
+    "correctIndex": 2,
+    "explanation": "Elasticity is the ability to dynamically increase or decrease resources based on demand."
+  },
+  {
+    "id": 6,
+    "domain": "Pricing & Billing",
+    "question": "Which EC2 purchasing option offers the lowest prices but can be interrupted?",
+    "answers": [
+      "On\u2011Demand",
+      "Reserved Instances",
+      "Spot Instances",
+      "Dedicated Hosts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Spot Instances use spare capacity and can be interrupted; they are typically the least expensive option."
+  },
+  {
+    "id": 7,
+    "domain": "Security & Compliance",
+    "question": "Which service records account activity and API calls across AWS?",
+    "answers": [
+      "AWS CloudTrail",
+      "Amazon CloudWatch",
+      "AWS Config",
+      "AWS Shield"
+    ],
+    "correctIndex": 0,
+    "explanation": "CloudTrail provides governance, compliance, and operational auditing by logging API activity."
+  },
+  {
+    "id": 8,
+    "domain": "Technology",
+    "question": "Which storage service provides object storage with multiple storage classes?",
+    "answers": [
+      "Amazon EBS",
+      "Amazon EFS",
+      "Amazon S3",
+      "AWS Backup"
+    ],
+    "correctIndex": 2,
+    "explanation": "S3 is object storage with durability and classes like Standard, IA, and Glacier."
+  },
+  {
+    "id": 9,
+    "domain": "Cloud Concepts",
+    "question": "Which deployment model gives you exclusive ownership and control of infrastructure in your own facilities?",
+    "answers": [
+      "Public cloud",
+      "Private cloud",
+      "Hybrid cloud",
+      "Multi\u2011cloud"
+    ],
+    "correctIndex": 1,
+    "explanation": "A private cloud is dedicated to a single organization and often hosted on\u2011premises."
+  },
+  {
+    "id": 10,
+    "domain": "Technology",
+    "question": "Which AWS database is fully managed and serverless for documents, key\u2011value, and other NoSQL workloads?",
+    "answers": [
+      "Amazon RDS",
+      "Amazon DynamoDB",
+      "Amazon Redshift",
+      "Amazon Aurora MySQL"
+    ],
+    "correctIndex": 1,
+    "explanation": "DynamoDB is a fully managed NoSQL database that scales automatically and offers serverless capacity modes."
+  },
+  {
+    "id": 11,
+    "domain": "Security & Compliance",
+    "question": "Which service helps enforce least privilege by analyzing and recommending IAM policies based on access patterns?",
+    "answers": [
+      "AWS Config",
+      "IAM Access Analyzer",
+      "AWS Shield Advanced",
+      "Amazon Inspector"
+    ],
+    "correctIndex": 1,
+    "explanation": "IAM Access Analyzer helps identify resources that are shared with external principals and suggests policy improvements."
+  },
+  {
+    "id": 12,
+    "domain": "Pricing & Billing",
+    "question": "Which option provides a discount in exchange for a one\u2011 or three\u2011year usage commitment across multiple services?",
+    "answers": [
+      "Savings Plans",
+      "On\u2011Demand",
+      "Dedicated Hosts",
+      "Spot Instances"
+    ],
+    "correctIndex": 0,
+    "explanation": "Savings Plans offer lower prices compared to On\u2011Demand when you commit to a consistent amount of usage for a term."
+  },
+  {
+    "id": 13,
+    "domain": "Technology",
+    "question": "Which service distributes inbound traffic across multiple targets in one or more Availability Zones?",
+    "answers": [
+      "Amazon API Gateway",
+      "Amazon Route 53",
+      "Elastic Load Balancing",
+      "AWS Global Accelerator"
+    ],
+    "correctIndex": 2,
+    "explanation": "Elastic Load Balancing automatically distributes traffic across targets like EC2, containers, and IP addresses."
+  },
+  {
+    "id": 14,
+    "domain": "Cloud Concepts",
+    "question": "Which AWS feature improves reliability by hosting resources in physically separate locations within a Region?",
+    "answers": [
+      "Edge locations",
+      "Availability Zones",
+      "Local Zones",
+      "Outposts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Availability Zones are distinct data centers that provide high availability when used together."
+  },
+  {
+    "id": 15,
+    "domain": "Security & Compliance",
+    "question": "Which best practice helps protect root user credentials in an AWS account?",
+    "answers": [
+      "Use root user for daily tasks",
+      "Create access keys for root user",
+      "Enable MFA on the root user and avoid everyday use",
+      "Share the root password with team leads"
+    ],
+    "correctIndex": 2,
+    "explanation": "Enable multi\u2011factor authentication and avoid using the root account for routine operations."
+  },
+  {
+    "id": 16,
+    "domain": "Pricing & Billing",
+    "question": "Which service provides consolidated billing and centralized governance across multiple AWS accounts?",
+    "answers": [
+      "AWS Organizations",
+      "AWS Control Tower",
+      "AWS Trusted Advisor",
+      "AWS Budgets"
+    ],
+    "correctIndex": 0,
+    "explanation": "AWS Organizations lets you group accounts, apply policies, and receive a single invoice."
+  },
+  {
+    "id": 17,
+    "domain": "Technology",
+    "question": "Which messaging service enables decoupled, highly scalable event ingestion with standard and FIFO options?",
+    "answers": [
+      "Amazon SQS",
+      "Amazon SNS",
+      "Amazon MQ",
+      "AWS Step Functions"
+    ],
+    "correctIndex": 0,
+    "explanation": "Amazon SQS is a fully managed message queuing service supporting standard and FIFO queues."
+  },
+  {
+    "id": 18,
+    "domain": "Cloud Concepts",
+    "question": "What does 'global reach' mean in AWS context?",
+    "answers": [
+      "Resources are always free tier eligible",
+      "Services are available worldwide via Regions and edge locations",
+      "All data is replicated to every Region",
+      "You can only deploy in your home Region"
+    ],
+    "correctIndex": 1,
+    "explanation": "AWS operates globally with multiple Regions and a worldwide edge network for low latency."
+  },
+  {
+    "id": 19,
+    "domain": "Security & Compliance",
+    "question": "Which service provides DDoS protection for applications running on AWS?",
+    "answers": [
+      "AWS Shield",
+      "AWS WAF",
+      "Amazon GuardDuty",
+      "AWS Firewall Manager"
+    ],
+    "correctIndex": 0,
+    "explanation": "AWS Shield offers standard and advanced DDoS protection; WAF helps block malicious web requests."
+  },
+  {
+    "id": 20,
+    "domain": "Technology",
+    "question": "Which service should you use to store long\u2011term archives at the lowest cost?",
+    "answers": [
+      "Amazon S3 Standard",
+      "Amazon S3 Glacier",
+      "Amazon EBS General Purpose",
+      "Amazon EFS"
+    ],
+    "correctIndex": 1,
+    "explanation": "S3 Glacier storage classes are designed for secure, durable, and extremely low\u2011cost archival storage."
+  },
+  {
+    "id": 21,
+    "domain": "Cloud Concepts",
+    "question": "Which term describes deploying workloads across multiple AZs to avoid single points of failure?",
+    "answers": [
+      "Vertical scaling",
+      "Fault tolerance",
+      "Edge caching",
+      "Data sharding"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fault tolerance is achieved by designing for redundancy across independent failure domains like AZs."
+  },
+  {
+    "id": 22,
+    "domain": "Pricing & Billing",
+    "question": "Which tool provides rightsizing and cost optimization recommendations across services?",
+    "answers": [
+      "AWS Trusted Advisor",
+      "AWS Compute Optimizer",
+      "AWS Budgets",
+      "AWS Cost and Usage Report"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trusted Advisor offers checks for cost optimization, security, performance, and fault tolerance."
+  },
+  {
+    "id": 23,
+    "domain": "Technology",
+    "question": "Which service makes it easy to run containerized applications without managing servers?",
+    "answers": [
+      "Amazon ECS on EC2",
+      "AWS Fargate",
+      "Amazon EKS on EC2",
+      "AWS Batch"
+    ],
+    "correctIndex": 1,
+    "explanation": "AWS Fargate is serverless for containers and removes the need to manage EC2 instances."
+  },
+  {
+    "id": 24,
+    "domain": "Security & Compliance",
+    "question": "Which service continuously monitors and profiles account activity to detect potential threats?",
+    "answers": [
+      "Amazon Macie",
+      "AWS GuardDuty",
+      "AWS Security Hub",
+      "AWS Detective"
+    ],
+    "correctIndex": 1,
+    "explanation": "Amazon GuardDuty is a threat detection service that continuously monitors for malicious or unauthorized behavior."
+  },
+  {
+    "id": 25,
+    "domain": "Cloud Concepts",
+    "question": "Which model describes paying only for the resources you consume without long\u2011term contracts?",
+    "answers": [
+      "CapEx",
+      "Pay\u2011as\u2011you\u2011go",
+      "License pooling",
+      "Resource tagging"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pay\u2011as\u2011you\u2011go pricing lets you avoid upfront hardware costs and pay only for usage."
+  },
+  {
+    "id": 26,
+    "domain": "Technology",
+    "question": "Which service provides fully managed MySQL and PostgreSQL\u2011compatible relational databases with automatic scaling?",
+    "answers": [
+      "Amazon RDS for MySQL",
+      "Amazon Aurora",
+      "Amazon Redshift",
+      "Amazon Neptune"
+    ],
+    "correctIndex": 1,
+    "explanation": "Amazon Aurora is a MySQL and PostgreSQL\u2011compatible relational database that offers performance and automatic scaling."
+  },
+  {
+    "id": 27,
+    "domain": "Pricing & Billing",
+    "question": "Which report provides the most granular view of AWS usage and costs for analytics in tools like Athena?",
+    "answers": [
+      "AWS Billing Dashboard",
+      "AWS Cost Explorer",
+      "AWS Cost and Usage Report (CUR)",
+      "AWS Budgets"
+    ],
+    "correctIndex": 2,
+    "explanation": "The CUR delivers detailed cost and usage data that can be queried with Athena or loaded into BI tools."
+  },
+  {
+    "id": 28,
+    "domain": "Security & Compliance",
+    "question": "Which service helps discover and protect sensitive data such as PII in S3?",
+    "answers": [
+      "AWS KMS",
+      "Amazon Macie",
+      "AWS Secrets Manager",
+      "AWS Backup"
+    ],
+    "correctIndex": 1,
+    "explanation": "Amazon Macie uses ML to discover, classify, and protect sensitive data in S3."
+  },
+  {
+    "id": 29,
+    "domain": "Technology",
+    "question": "Which DNS service routes users to applications and supports health checks?",
+    "answers": [
+      "Amazon CloudFront",
+      "AWS Global Accelerator",
+      "Amazon Route 53",
+      "Elastic Load Balancing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Amazon Route 53 is a scalable DNS service with routing policies and health checks."
+  },
+  {
+    "id": 30,
+    "domain": "Cloud Concepts",
+    "question": "Which concept describes deploying closer to users to reduce latency using a global content delivery network?",
+    "answers": [
+      "Auto scaling",
+      "Edge caching via CloudFront",
+      "Serverless compute",
+      "Database replication"
+    ],
+    "correctIndex": 1,
+    "explanation": "CloudFront caches content at edge locations globally to deliver with low latency."
+  },
+  {
+    "id": 31,
+    "domain": "Pricing & Billing",
+    "question": "Which pricing model offers lower compute costs when you commit to a certain amount of usage measured in $/hour?",
+    "answers": [
+      "On\u2011Demand",
+      "Savings Plans",
+      "Spot Instances",
+      "Dedicated Hosts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Compute Savings Plans provide discounts in exchange for a commitment to a consistent amount of compute usage."
+  },
+  {
+    "id": 32,
+    "domain": "Security & Compliance",
+    "question": "Which service centrally aggregates security findings from multiple AWS services?",
+    "answers": [
+      "AWS Security Hub",
+      "Amazon Inspector",
+      "AWS Systems Manager",
+      "CloudWatch Logs"
+    ],
+    "correctIndex": 0,
+    "explanation": "Security Hub collects findings from services like GuardDuty, Inspector, and Macie to provide a consolidated view."
+  }
+]
