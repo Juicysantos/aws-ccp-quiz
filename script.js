@@ -66,28 +66,35 @@ let state = {
   perQuestionSeconds: 60, // practice mode
   examTotalSeconds: 0,
   countdownId: null,
-  // options
-  filters: ['Cloud Concepts','Security & Compliance','Technology','Pricing & Billing'],
+  // options (populated dynamically from loaded questions)
+  filters: [],
 };
 
 // ===== Initialization =====
-fetch('questions.json')
-  .then(res => res.json())
-  .then(data => {
-    allQuestions = data;
-    attachEvents();
-    updateMeta();
-  })
-  .catch(err => {
-    console.error('Failed to load questions:', err);
-    alert('Unable to load questions.json. Ensure it is in the same folder.');
+allQuestions = QUESTIONS_DATA;
+buildDomainFilters();
+attachEvents();
+updateMeta();
+
+function buildDomainFilters(){
+  const domains = [...new Set(allQuestions.map(q => q.domain))];
+  state.filters = [...domains]; // default: all checked
+  els.domainFilters.innerHTML = '';
+  domains.forEach(d => {
+    const label = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = d;
+    cb.checked = true;
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(' ' + d));
+    els.domainFilters.appendChild(label);
   });
+}
 
 function attachEvents(){
   els.modePractice.addEventListener('change', onModeChange);
   els.modeExam.addEventListener('change', onModeChange);
-  els.examCount.addEventListener('input', () => {});
-  els.examMinutes.addEventListener('input', () => {});
   els.startBtn.addEventListener('click', handleStart);
   els.loadSampleBtn.addEventListener('click', () => {
     // convenience: start practice immediately with default filters
@@ -124,7 +131,7 @@ function onModeChange(){
 function handleStart(){
   const saved = loadSavedState();
   if(saved && els.resumeToggle.checked){
-    state = Object.assign(state, saved);
+    state = { ...state, ...saved, selectedAnswers: { ...saved.selectedAnswers }, questions: [...saved.questions] };
   } else {
     // filter questions first
     const filtered = allQuestions.filter(q => state.filters.includes(q.domain));
@@ -136,6 +143,10 @@ function handleStart(){
       state.examTotalSeconds = minutes * 60;
     }
 
+    if(chosen.length === 0){
+      alert('No questions match your filters. Select at least one domain.');
+      return;
+    }
     state.questions = chosen;
     state.currentIndex = 0;
     state.selectedAnswers = {};
@@ -169,12 +180,14 @@ function renderQuestion(){
     const li = document.createElement('li');
     li.className = 'answerItem';
     li.tabIndex = 0; // keyboard focusable
+    li.setAttribute('role', 'option');
     li.textContent = ans;
     li.addEventListener('click', () => onAnswerSelected(q, i));
     li.addEventListener('keydown', (ev) => { if(ev.key === 'Enter' || ev.key === ' ') onAnswerSelected(q, i); });
 
     // show feedback in practice mode immediately; in exam mode, only mark selection visually
     const sel = state.selectedAnswers[q.id];
+    li.setAttribute('aria-selected', sel === i ? 'true' : 'false');
     if(sel !== undefined){
       if(state.mode === 'practice'){
         if(i === q.correctIndex) li.classList.add('correct');
@@ -223,6 +236,7 @@ function onAnswerSelected(q, selectedIndex){
       if(!wasCorrect && nowCorrect) state.score += 1;
       if(wasCorrect && !nowCorrect) state.score -= 1;
     }
+    state.score = Math.max(0, state.score);
     els.explanationBox.open = true;
   } else {
     // exam mode: mark selection only; scoring deferred until finish
@@ -248,6 +262,10 @@ function updateMeta(){
 }
 
 function finishQuiz(){
+  const unanswered = state.questions.length - Object.keys(state.selectedAnswers).length;
+  if(unanswered > 0){
+    if(!confirm(`You have ${unanswered} unanswered question(s). Finish anyway?`)) return;
+  }
   clearInterval(state.countdownId);
 
   if(state.mode === 'exam'){
@@ -267,21 +285,45 @@ function finishQuiz(){
 
   els.finalScore.textContent = `Final Score: ${state.score} / ${total}`;
   els.accuracy.textContent = `Accuracy: ${percent}%`;
-  els.timeTaken.textContent = `Time Taken: ${seconds}s`;
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  els.timeTaken.textContent = `Time Taken: ${mins}m ${secs}s`;
 
-  // Build review
+  // Build review (using textContent to avoid XSS)
   els.reviewContainer.innerHTML = '';
   state.questions.forEach(q => {
     const div = document.createElement('div');
     div.className = 'card sub';
     const sel = state.selectedAnswers[q.id];
     const selText = sel !== undefined ? q.answers[sel] : '(no answer)';
-    div.innerHTML = `
-      <h4>${q.domain}: ${q.question}</h4>
-      <p><strong>Your answer:</strong> ${selText}</p>
-      <p><strong>Correct:</strong> ${q.answers[q.correctIndex]}</p>
-      <details><summary>Explanation</summary><p>${q.explanation}</p></details>
-    `;
+
+    const h4 = document.createElement('h4');
+    h4.textContent = `${q.domain}: ${q.question}`;
+
+    const pAnswer = document.createElement('p');
+    const strongAnswer = document.createElement('strong');
+    strongAnswer.textContent = 'Your answer: ';
+    pAnswer.appendChild(strongAnswer);
+    pAnswer.appendChild(document.createTextNode(selText));
+
+    const pCorrect = document.createElement('p');
+    const strongCorrect = document.createElement('strong');
+    strongCorrect.textContent = 'Correct: ';
+    pCorrect.appendChild(strongCorrect);
+    pCorrect.appendChild(document.createTextNode(q.answers[q.correctIndex]));
+
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Explanation';
+    const pExplanation = document.createElement('p');
+    pExplanation.textContent = q.explanation;
+    details.appendChild(summary);
+    details.appendChild(pExplanation);
+
+    div.appendChild(h4);
+    div.appendChild(pAnswer);
+    div.appendChild(pCorrect);
+    div.appendChild(details);
     els.reviewContainer.appendChild(div);
   });
 
@@ -312,20 +354,22 @@ function startCountdown(){
         clearInterval(state.countdownId);
         if(state.currentIndex < state.questions.length - 1){
           goTo(state.currentIndex + 1);
-          startCountdown();
         } else {
           finishQuiz();
         }
       }
     }, 1000);
   } else {
-    let remaining = state.examTotalSeconds;
+    // Compute remaining from elapsed time so navigation never resets the clock
+    const elapsed = Math.floor((Date.now() - state.startTimestamp) / 1000);
+    let remaining = Math.max(0, state.examTotalSeconds - elapsed);
     const update = () => {
       const m = Math.floor(remaining/60);
       const s = ('0'+(remaining%60)).slice(-2);
       els.timerText.textContent = `⏱ ${m}:${s}`;
     };
     update();
+    if(remaining <= 0){ finishQuiz(); return; }
     state.countdownId = setInterval(() => {
       remaining -= 1;
       update();
@@ -335,6 +379,7 @@ function startCountdown(){
 }
 
 function restartCountdown(){
+  // Only restart per-question timer in practice mode; exam timer is global
   clearInterval(state.countdownId);
   startCountdown();
 }
@@ -382,7 +427,7 @@ function exportCsv(){
     const isCorrect = sel === q.correctIndex ? 'Yes' : 'No';
     rows.push([q.id, q.domain, q.question, selText, corText, isCorrect]);
   });
-  const csv = rows.map(r => r.map(v => '"'+String(v).replace('"','"')+'"').join(',')).join('\n');
+  const csv = rows.map(r => r.map(v => '"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
   const blob = new Blob([csv], {type: 'text/csv'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
